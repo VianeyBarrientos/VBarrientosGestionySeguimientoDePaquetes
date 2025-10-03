@@ -1,0 +1,45 @@
+﻿@model ML.Sucursal
+<div class="container-fluid">
+    <div class="row">
+        <div class="col">
+            <h2>Producto</h2>
+            <h5> Selecciona la sucursal para ver sus productos</h5>
+        </div>
+    </div>
+    @using (Html.BeginForm("ProductoStockGetAll", "ProductoStock", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="row">
+
+            <div class="col-6 mt-3">
+                @*  @Html.LabelFor(model => model.Sucursales, new { @class = "form-label" }) *@
+
+                @Html.DropDownListFor(model => model.IdSucursal,
+                         new SelectList(Model.Sucursales, "IdSucursal", "Nombre"),
+                         "Selecciona una sucursal",
+                         htmlAttributes: new { @id = "ddlSucursal", @class = "form-control" })
+            </div>
+
+             <div class="col-3">
+                <button type="button" class="btn btn-success mt-3" onclick="productoStock()">
+                    Buscar
+                </button>
+            </div> 
+        </div>
+    }
+    
+
+    <hr />
+
+
+</div>
+<div class="container">
+
+    <div class="row" id="tablaProductos">
+    </div>
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    var endPoint = '@Url.Action("ProductoStockGetAll", "ProductoStock")';
+    var stockUpdate = '@Url.Action("ProductoSucursalUpdate", "ProductoStock")';
+</script>
+<script src="~/js/Funciones DDL/FuncionesDDL.js"></script>

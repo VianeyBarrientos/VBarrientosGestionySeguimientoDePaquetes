@@ -1,0 +1,104 @@
+﻿@model ML.Producto
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2>Producto</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h5>Ingresa los datos del producto</h5>
+            <hr />
+        </div>
+    </div>
+
+    @using (Html.BeginForm("Formulario", "Producto", FormMethod.Post, new { enctype = "multipart/form-data", id = "Form" }))
+    {
+
+        <div class="row">
+            @Html.HiddenFor(model => model.IdProducto)
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                @Html.LabelFor(model => model.Nombre, new { @class = "form-label" })
+                <div class="input-group">
+                    @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", @placeholder = "Nombre" })
+                </div>
+            </div>
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                @Html.LabelFor(model => model.Descripcion, new { @class = "form-label" })
+                <div class="input-group">
+                    @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", @placeholder = "Descripcion" })
+                </div>
+            </div>
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                @Html.LabelFor(model => model.Precio, new { @class = "form-label" })
+                <div class="input-group">
+                    @Html.TextBoxFor(model => model.Precio, new { @class = "form-control", @placeholder = "Precio" })
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4 mt-3">
+                @Html.LabelFor(model => model.SubCategoria.Categoria, new { @class = "form-label" })
+                @if (Model.SubCategoria.Categoria.Categorias != null)
+                {
+                    @Html.DropDownListFor(model => model.SubCategoria.Categoria.IdCategoria, new SelectList(Model.SubCategoria.Categoria.Categorias, "IdCategoria", "Nombre"),
+                             "Selecciona una Categoria", htmlAttributes: new { @id = "ddlCategoria", @class = "form-control", @onchange = "FillSubCategoria()" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.SubCategoria.Categoria.IdCategoria, new SelectList(string.Empty, "IdCategoria", "Nombre"), "Selecciona una Categoria",
+                             htmlAttributes: new { @id = "ddlCategoria", @class = "form-control", @onchange = "FillSubCategoria()" })
+                }
+                
+            </div>
+            <div class="col-4 mt-3">
+                @Html.LabelFor(model => model.SubCategoria, new { @class = "form-label" })
+                @if (Model.SubCategoria.SubCategorias != null)
+                {
+                    @Html.DropDownListFor(model => model.SubCategoria.IdSubCategoria, new SelectList(Model.SubCategoria.SubCategorias, "IdSubCategoria", "Nombre"),
+                             "Selecciona una SubCategoria", htmlAttributes: new { @id = "ddlSubCategoria", @class = "form-control" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.SubCategoria.IdSubCategoria, new SelectList(string.Empty, "IdSubCategoria", "Nombre"), "Selecciona una SubCategoria",
+                             htmlAttributes: new { @id = "ddlSubCategoria", @class = "form-control" })
+                }
+            </div> 
+
+            @Html.HiddenFor(model => model.Imagen)
+
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                @if (Model.Imagen == null)
+                {
+                    <img id="imgUsuario" src="~/Imagenes/default.png" height="80px" width="80px" />
+                }
+                else
+                {
+                    <img id="imgUsuario" src="data:image/*;base64,@Convert.ToBase64String(Model.Imagen)" height="80px" width="80px" />
+                }
+                <input type="file" name="imgUsuarioInput" accept=".jpg,.jpeg,.png" onchange="PrevisualizarImagen(event)" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2 mt-3" >
+                <input type="submit" value="Guardar" class="btn btn-success" />
+            </div>
+            <div class="col-sm-2 mt-3">
+                @Html.ActionLink("Regresar", "GetAll", "Producto", null, new { @class = "btn btn-danger" })
+            </div>
+
+        </div>
+    }
+</div>
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script src="~/js/Funciones DDL/FuncionesDDL.js"></script>
+<script>
+    var subCategoria = '@Url.Action("GetByIdCategoria", "Producto")';
+    var producto = '@Url.Action("GetByIdSubCategoria", "Producto")';
+</script>
